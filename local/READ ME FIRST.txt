@@ -1,0 +1,52 @@
+SaffronRoute - run it on your own computer (localhost)
+=======================================================
+
+Windows:      double-click  "Start SaffronRoute (Windows).bat"
+macOS/Linux:  run  ./start-mac-linux.sh   (or: node serve.js)
+
+A small window opens (the local server) and Chrome opens at
+    http://localhost:8080/
+Keep that window open while you use the app. Close it to stop.
+(If 8080 is busy it uses 8081, 8082, ... - the window shows the address.)
+
+Nothing is installed. Windows uses the built-in PowerShell; if Node.js is
+installed it is used instead. macOS/Linux use Node.js or Python 3.
+
+
+Connect your Google Maps key
+----------------------------
+1. Google Cloud Console > APIs & Services > Credentials > your key.
+2. Under "API restrictions" allow "Maps JavaScript API".
+3. Under "Application restrictions" choose "Websites" and add:
+       http://localhost:8080/*
+       http://localhost:8081/*        (optional, in case 8080 was busy)
+4. In SaffronRoute click the gear (Settings) > "Google map (optional)",
+   paste the key and press "Use Google map".
+   The street map under your routes is then drawn by Google. If Google refuses
+   the key, the app says why and keeps using OpenStreetMap.
+
+The key is stored only in this browser on this computer.
+
+
+What's new in this version
+--------------------------
+* Van breakdown: the parcels stay inside the broken van. Another van drives to it,
+  collects them and then delivers them:
+    - first choice: a van already on the road (right after its current stop,
+      or after a few of its own stops if it needs room);
+    - if no van on the road can take them: a van waiting at the warehouse goes;
+    - if every van has finished: one goes out again (2nd trip) and returns.
+* End of the day: a Day summary opens automatically with distance, time,
+  cost breakdown, every van, every breakdown and the full timeline
+  (download as CSV or print).
+* Quick vs Best:
+    Quick = the fastest routes: every parcel on time with the least time on
+            the road (distance is not counted).
+    Best  = cuts the time and the distance together (about 20 seconds).
+* Several warehouses: "Add another warehouse" and click its spot on the map.
+  Each warehouse has its own vans; customers go to the nearest warehouse
+  unless you pick one. Live day can simulate all warehouses or just one.
+  A breakdown inside another warehouse's help zone is handled by that
+  warehouse's van, which then returns to its own warehouse. The Day summary
+  shows each warehouse and which one has the most room to improve.
+* Live day speed: Very slow / Slow / Normal / Fast (slower than before).
